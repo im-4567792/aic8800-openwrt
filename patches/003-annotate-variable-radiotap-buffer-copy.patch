@@ -1,0 +1,12 @@
+--- a/drivers/aic8800/aic8800_fdrv/rwnx_rx.c
++++ b/drivers/aic8800/aic8800_fdrv/rwnx_rx.c
+@@ -1191,7 +1191,8 @@ static void rwnx_rx_add_rtap_hdr(struct
+         while ((pos - (u8 *)rtap) & 1)
+             pos++;
+         rtap->it_present |= cpu_to_le32(1 << IEEE80211_RADIOTAP_HE);
+-        memcpy(pos, &he, sizeof(he));
++        unsafe_memcpy(pos, &he, sizeof(he),
++                      "radiotap header is a variable-length skb buffer");
+         pos += sizeof(he);
+     }
+ 

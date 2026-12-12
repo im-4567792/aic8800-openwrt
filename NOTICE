@@ -1,0 +1,28 @@
+Scope of the licenses in this repository
+========================================
+
+Copyright (c) 2026 Ibrahim M
+
+That copyright covers the work of this repository: the build script, the
+documentation, the README, PATCHES.md and the CI workflow, plus patch 014. It
+does not cover the OpenWrt package recipe, the retry service or patches 001-012,
+which are third-party work credited in THIRD_PARTY.md, nor patch 013, whose
+author is not established, nor the AIC8800DC driver itself, which is upstream and
+is not stored here.
+
+Everything here is GPL-3.0 (see LICENSE). THIRD_PARTY.md lists every source used,
+with its origin and its license.
+
+Why GPL-3.0 and not something lighter
+  The AIC8800DC driver is GPL-3.0-only, the OpenWrt package recipe for it comes
+  from a GPL-3.0 publication, and the patches here modify that GPL-3.0 code. One
+  license for the whole tree is easier to honour than a mixture.
+
+The driver and the firmware are not in this repository
+  Makefile fetches the driver from its upstream repository at a pinned commit,
+  and the package installs the firmware that source carries. No driver source and
+  no AIC firmware are redistributed here.
+
+No warranty
+  Packaging and documentation for someone else's driver. No warranty of any
+  kind, as stated in the GPL text.

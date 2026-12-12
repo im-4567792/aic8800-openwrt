@@ -1,0 +1,19 @@
+--- a/drivers/aic8800/aic8800_fdrv/rwnx_main.c
++++ b/drivers/aic8800/aic8800_fdrv/rwnx_main.c
+@@ -2872,7 +2872,7 @@ static struct rwnx_vif *rwnx_interface_a
+ 	aicwf_set_wireless_ext(ndev, rwnx_hw);
+ #endif
+ 
+-    if (register_netdevice(ndev))
++    if (cfg80211_register_netdevice(ndev))
+         goto err;
+ 
+     spin_lock_bh(&rwnx_hw->cb_lock);
+@@ -3164,7 +3164,7 @@ static int rwnx_cfg80211_del_iface(struct
+     if (dev->reg_state == NETREG_REGISTERED) {
+         /* Will call rwnx_close if interface is UP */
+-        unregister_netdevice(dev);
++        cfg80211_unregister_netdevice(dev);
+     }
+ 
+     spin_lock_bh(&rwnx_hw->cb_lock);

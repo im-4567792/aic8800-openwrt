@@ -1,0 +1,7 @@
+--- a/drivers/aic8800/aic8800_fdrv/rwnx_txq.c
++++ b/drivers/aic8800/aic8800_fdrv/rwnx_txq.c
+@@ -637,3 +637,4 @@ void rwnx_txq_vif_for_each_sta(struct r
+     case NL80211_IFTYPE_AP_VLAN:
+         rwnx_vif = rwnx_vif->ap_vlan.master;
++        fallthrough;
+     case NL80211_IFTYPE_AP:

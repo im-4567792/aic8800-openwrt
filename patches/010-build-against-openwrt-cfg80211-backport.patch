@@ -1,0 +1,92 @@
+--- a/drivers/aic8800/aic8800_fdrv/rwnx_main.c
++++ b/drivers/aic8800/aic8800_fdrv/rwnx_main.c
+@@ -1069,18 +1069,10 @@ static void rwnx_csa_finish(struct work_struct *ws)
+         } else
+             rwnx_txq_vif_stop(vif, RWNX_TXQ_STOP_CHAN, rwnx_hw);
+         spin_unlock_bh(&rwnx_hw->cb_lock);
+-#if (LINUX_VERSION_CODE >=KERNEL_VERSION(6, 9, 0))
+-                cfg80211_ch_switch_notify(vif->ndev, &csa->chandef, 0);
+-#elif (LINUX_VERSION_CODE >= KERNEL_VERSION(6, 3, 0))
+-                cfg80211_ch_switch_notify(vif->ndev, &csa->chandef, 0, 0);
+-#elif (LINUX_VERSION_CODE >=KERNEL_VERSION(5, 19, 2))
+-                cfg80211_ch_switch_notify(vif->ndev, &csa->chandef, 0);
+-#else
+-                cfg80211_ch_switch_notify(vif->ndev, &csa->chandef);
+-#endif
++        cfg80211_ch_switch_notify(vif->ndev, &csa->chandef, 0);
+ 
+ #if (LINUX_VERSION_CODE >= KERNEL_VERSION(5, 12, 0))
+-        wiphy_lock(rwnx_hw->wiphy);
++        wiphy_unlock(rwnx_hw->wiphy);
+ #else
+         mutex_unlock(&vif->wdev.mtx);
+         __release(&vif->wdev.mtx);
+@@ -4542,13 +4534,8 @@ static int rwnx_cfg80211_start_ap(struct wiphy *wiphy, struct net_device *dev,
+  * @change_beacon: Change the beacon parameters for an access point mode
+  *	interface. This should reject the call when AP mode wasn't started.
+  */
+-#if LINUX_VERSION_CODE > KERNEL_VERSION(6, 7, 0)
+ static int rwnx_cfg80211_change_beacon(struct wiphy *wiphy, struct net_device *dev,
+                                        struct cfg80211_ap_update *info)
+-#else
+-static int rwnx_cfg80211_change_beacon(struct wiphy *wiphy, struct net_device *dev,
+-                                       struct cfg80211_beacon_data *info)
+-#endif
+ {
+     struct rwnx_hw *rwnx_hw = wiphy_priv(wiphy);
+     struct rwnx_vif *vif = netdev_priv(dev);
+@@ -4562,11 +4549,7 @@ static int rwnx_cfg80211_change_beacon(struct wiphy *wiphy, struct net_device *d
+ 	elem.dma_addr = 0;
+ 
+     // Build the beacon
+-#if LINUX_VERSION_CODE > KERNEL_VERSION(6, 7, 0)
+     buf = rwnx_build_bcn(bcn, &info->beacon);
+-#else
+-    buf = rwnx_build_bcn(bcn, info);
+-#endif
+     if (!buf)
+         return -ENOMEM;
+ 
+@@ -4660,6 +4643,7 @@ cfg80211_chandef_identical(const struct cfg80211_chan_def *chandef1,
+ #endif
+ 
+ static int rwnx_cfg80211_set_monitor_channel(struct wiphy *wiphy,
++                                             struct net_device *dev,
+                                              struct cfg80211_chan_def *chandef)
+ {
+     struct rwnx_hw *rwnx_hw = wiphy_priv(wiphy);
+@@ -5137,7 +5121,7 @@ static int rwnx_cfg80211_get_channel(struct wiphy *wiphy,
+     if (rwnx_vif->vif_index == rwnx_hw->monitor_vif)
+     {
+         //retrieve channel from firmware
+-        rwnx_cfg80211_set_monitor_channel(wiphy, NULL);
++        rwnx_cfg80211_set_monitor_channel(wiphy, NULL, NULL);
+     }
+ 
+     //Check if channel context is valid
+@@ -5323,6 +5307,7 @@ int rwnx_cfg80211_start_radar_detection(struct wiphy *wiphy,
+                                     #if (LINUX_VERSION_CODE >= KERNEL_VERSION(3, 15, 0))
+                                         , u32 cac_time_ms
+                                     #endif
++                                        , int link_id
+                                         )
+ {
+     struct rwnx_hw *rwnx_hw = wiphy_priv(wiphy);
+@@ -5473,17 +5458,7 @@ int rwnx_cfg80211_channel_switch(struct wiphy *wiphy,
+     } else {
+         INIT_WORK(&csa->work, rwnx_csa_finish);
+ 
+-#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 9, 0)
+-        cfg80211_ch_switch_started_notify(dev, &csa->chandef, 0, params->count, params->block_tx);
+-#elif LINUX_VERSION_CODE >= KERNEL_VERSION(6, 3, 0)
+-        cfg80211_ch_switch_started_notify(dev, &csa->chandef, 0, params->count, params->block_tx, params->punct_bitmap);
+-#elif LINUX_VERSION_CODE >= KERNEL_VERSION(6, 1, 0)
+         cfg80211_ch_switch_started_notify(dev, &csa->chandef, 0, params->count, params->block_tx);
+-#elif LINUX_VERSION_CODE >= KERNEL_VERSION(5, 11, 0)
+-        cfg80211_ch_switch_started_notify(dev, &csa->chandef, params->count, params->block_tx);
+-#else
+-		cfg80211_ch_switch_started_notify(dev, &csa->chandef, params->count);
+-#endif
+     }
+ 
+   end:

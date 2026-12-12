@@ -1,0 +1,29 @@
+Origin: not established (the file itself). Adapts the driver to an upstream
+  cfg80211 change: Linux commit 84b62b72b4c759b51568e44b0e8dc80f4cb8a2b9,
+  "wifi: cfg80211/mac80211: report link ID for unexpected frames",
+  Michael-CY Lee, 2025-07-21, first released in 6.17. The same adaptation
+  appears in radxa-pkg/aic8800 and two other public forks, all version
+  guarded; this copy is the unguarded form for a single-kernel build.
+Required: yes. In backports 6.18.55 those two cfg80211 calls take a
+  link_id argument; without this patch the driver does not compile.
+
+--- a/drivers/aic8800/aic8800_fdrv/rwnx_rx.c
++++ b/drivers/aic8800/aic8800_fdrv/rwnx_rx.c
+@@ -2043,7 +2043,7 @@
+         hdr = (struct ieee80211_hdr *)(skb->data + msdu_offset);
+         rwnx_vif = rwnx_rx_get_vif(rwnx_hw, hw_rxhdr->flags_vif_idx);
+         if (rwnx_vif) {
+-            cfg80211_rx_spurious_frame(rwnx_vif->ndev, hdr->addr2, GFP_ATOMIC);
++            cfg80211_rx_spurious_frame(rwnx_vif->ndev, hdr->addr2, -1, GFP_ATOMIC);
+         }
+         goto end;
+     }
+@@ -2135,7 +2135,7 @@
+ 
+                 if (hw_rxhdr->flags_is_4addr && !rwnx_vif->use_4addr) {
+                     cfg80211_rx_unexpected_4addr_frame(rwnx_vif->ndev,
+-                                                       sta->mac_addr, GFP_ATOMIC);
++                                                       sta->mac_addr, -1, GFP_ATOMIC);
+                 }
+             }
+ 

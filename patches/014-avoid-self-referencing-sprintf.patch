@@ -1,0 +1,19 @@
+Copyright (c) 2026 Ibrahim M
+Origin: this repository. Written here, not a copy of the two public fixes
+  for the same defect: radxa-pkg/aic8800 uses strlcat in different files,
+  Kiborgik/aic8800dc-linux-patched uses a bounds check plus strcat in this
+  file, and this form matches neither.
+Required: yes. The original is a self-referencing sprintf, undefined
+  behaviour, and gcc 14 rejects it.
+
+--- a/drivers/aic8800/aic8800_fdrv/aicwf_compat_8800dc.c
++++ b/drivers/aic8800/aic8800_fdrv/aicwf_compat_8800dc.c
+@@ -1962,7 +1962,7 @@
+     int ret = 0;
+ 
+ #ifndef ANDROID_PLATFORM
+-        sprintf(aic_fw_path, "%s/%s", aic_fw_path, "aic8800DC");
++        strncat(aic_fw_path, "/aic8800DC", sizeof(aic_fw_path) - strlen(aic_fw_path) - 1);
+ #endif
+     if (testmode == 0) {
+ #if !defined(CONFIG_FPGA_VERIFICATION)
