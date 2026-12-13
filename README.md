@@ -13,6 +13,8 @@ has the evidence, command by command.
 If you just bought the adapter and OpenWrt does not see it, this is the
 repository you want.
 
+Watch the full build: https://youtu.be/DEUB627RTbk
+
 ## The adapter
 
 | item | value |
