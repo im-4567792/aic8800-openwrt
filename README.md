@@ -1,3 +1,5 @@
+[![Watch the build](https://img.shields.io/badge/YouTube-Watch_the_build-FF0000?logo=youtube&logoColor=white)](https://youtu.be/DEUB627RTbk)
+
 # AIC8800DC / AIC8800FC Wi-Fi 6 USB driver for OpenWrt 25.12
 
 An OpenWrt package that builds the out-of-tree `aic8800dc` driver for the
@@ -12,8 +14,6 @@ has the evidence, command by command.
 
 If you just bought the adapter and OpenWrt does not see it, this is the
 repository you want.
-
-Watch the full build: https://youtu.be/DEUB627RTbk
 
 ## The adapter
 
