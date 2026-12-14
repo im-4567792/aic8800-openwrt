@@ -13,7 +13,8 @@ x86/64 with kernel 6.12.112. It was tested on real hardware; `docs/verified.md`
 has the evidence, command by command.
 
 If you just bought the adapter and OpenWrt does not see it, this is the
-repository you want.
+repository you want. The source, the patches and the issue tracker are at
+[github.com/im-4567792/aic8800-openwrt](https://github.com/im-4567792/aic8800-openwrt).
 
 ## The adapter
 
